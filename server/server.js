@@ -23,6 +23,9 @@ dotenv.config();
 
 const app = express();
 
+// Trust Render's reverse proxy (required for express-rate-limit X-Forwarded-For handling)
+app.set('trust proxy', 1);
+
 // Connect to Database
 await connectDB();
 
@@ -136,7 +139,7 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 EventSphere API Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
   console.log(`🔗 Healthcheck available at: http://localhost:${PORT}/api/health`);
 });
