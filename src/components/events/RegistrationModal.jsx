@@ -88,7 +88,7 @@ export default function RegistrationModal({ event, isOpen, onClose, onSuccess })
       setIsSubmitting(false);
     }
   };
-  if (!event) return null;
+  if (!isOpen || !event) return null;
 
   return (
     <div
